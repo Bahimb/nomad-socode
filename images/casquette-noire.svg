@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+<defs><radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#e2dbcd"/><stop offset="1" stop-color="#d9cfbd"/></radialGradient>
+<linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+<rect width="600" height="750" fill="url(#bg)"/>
+<ellipse cx="300" cy="700" rx="200" ry="18" fill="#000" opacity=".12"/>
+<g transform="translate(0,90)"><path d="M150,380 Q150,200 300,195 Q450,200 450,380 Z" fill="#222224" stroke="#19191b" stroke-width="3"/><path d="M300,195 L300,380 M225,215 Q205,300 210,380 M375,215 Q395,300 390,380" fill="none" stroke="#19191b" stroke-width="2.5"/><circle cx="300" cy="197" r="10" fill="#19191b"/><path d="M140,380 Q300,350 470,380 Q520,420 470,440 Q300,410 140,420 Q110,400 140,380 Z" fill="#19191b"/><text x="300" y="320" font-family="Georgia,serif" font-size="40" font-weight="700" text-anchor="middle" fill="#59595a" letter-spacing="6">N</text></g></svg>

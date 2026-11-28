@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOMAD — Vêtements homme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Bandeau d'annonce -->
+  <div class="annonce">Livraison dans les 58 wilayas · Paiement à la livraison · Commande par WhatsApp</div>
+
+  <!-- Barre de navigation -->
+  <header class="nav">
+    <a href="#accueil" class="logo">NOMAD<span>.</span></a>
+    <nav class="menu">
+      <a href="#accueil">Accueil</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#boutique" data-cat="Vestes">Vestes</a>
+      <a href="#apropos">À propos</a>
+    </nav>
+    <a href="#panier" class="btn-panier">Panier <span id="compteur">0</span></a>
+  </header>
+
+  <main>
+    <!-- ============ PAGE ACCUEIL ============ -->
+    <section id="page-accueil" class="page">
+      <div class="hero">
+        <div class="hero-texte">
+          <p class="sur-titre">Collection Hiver 2026</p>
+          <h1>L’élégance <em>simple</em>, faite pour la ville.</h1>
+          <p class="hero-desc">Des pièces essentielles, coupées pour durer. Choisissez, commandez sur WhatsApp, payez à la livraison.</p>
+          <div class="hero-btns">
+            <a href="#boutique" class="btn btn-plein">Découvrir la boutique</a>
+            <a href="#boutique" class="btn btn-ligne" data-cat="Vestes">Voir les vestes</a>
+          </div>
+          <div class="chiffres">
+            <div><b>13</b><span>pièces</span></div>
+            <div><b>58</b><span>wilayas livrées</span></div>
+            <div><b>48 h</b><span>délai moyen</span></div>
+          </div>
+        </div>
+        <div class="hero-visuel">
+          <img src="images/manteau-camel.svg" alt="Manteau camel" class="hv hv1">
+          <img src="images/sweat-gris.svg" alt="Sweat gris" class="hv hv2">
+          <img src="images/jean-brut.svg" alt="Jean brut" class="hv hv3">
+          <span class="etiquette-hero">Nouveau · Manteau laine</span>
+        </div>
+      </div>
+
+      <div class="bloc">
+        <div class="bloc-titre"><h2>Acheter par catégorie</h2><a href="#boutique">Tout voir →</a></div>
+        <div class="categories" id="categories"></div>
+      </div>
+
+      <div class="bloc">
+        <div class="bloc-titre"><h2>Nouveautés</h2><a href="#boutique">Tout voir →</a></div>
+        <div class="grille" id="nouveautes"></div>
+      </div>
+
+      <div class="bloc etapes">
+        <h2>Commander en <em>3 étapes</em></h2>
+        <div class="etapes-liste">
+          <div class="etape"><span>01</span><h3>Choisissez</h3><p>Taille et quantité, puis ajoutez au panier.</p></div>
+          <div class="etape"><span>02</span><h3>Remplissez</h3><p>Nom, téléphone, wilaya et adresse.</p></div>
+          <div class="etape"><span>03</span><h3>Envoyez</h3><p>Votre commande part sur WhatsApp. On vous confirme en quelques minutes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE BOUTIQUE ============ -->
+    <section id="page-boutique" class="page">
+      <div class="entete-page">
+        <h1>Boutique</h1>
+        <p id="resultat">13 articles</p>
+      </div>
+      <div class="filtres">
+        <div class="filtre-cats" id="filtre-cats"></div>
+        <div class="filtre-outils">
+          <input type="text" id="recherche" placeholder="Rechercher un article…">
+          <select id="tri">
+            <option value="defaut">Trier : nouveautés</option>
+            <option value="prix-croissant">Prix croissant</option>
+            <option value="prix-decroissant">Prix décroissant</option>
+          </select>
+        </div>
+      </div>
+      <div class="grille" id="produits"></div>
+      <p class="vide" id="aucun">Aucun article ne correspond à votre recherche.</p>
+    </section>
+
+    <!-- ============ PAGE PRODUIT ============ -->
+    <section id="page-produit" class="page">
+      <a href="#boutique" class="retour">← Retour à la boutique</a>
+      <div class="fiche">
+        <div class="fiche-img"><img id="p-img" src="" alt=""></div>
+        <div class="fiche-infos">
+          <p class="sur-titre" id="p-cat"></p>
+          <h1 id="p-nom"></h1>
+          <p class="fiche-prix"><span id="p-prix"></span> <s id="p-ancien"></s></p>
+          <p class="fiche-desc" id="p-desc"></p>
+          <p class="label">Taille</p>
+          <div class="tailles" id="p-tailles"></div>
+          <p class="label">Quantité</p>
+          <div class="qte">
+            <button id="moins">−</button><span id="p-qte">1</span><button id="plus">+</button>
+          </div>
+          <p class="erreur" id="p-erreur">Choisissez une taille.</p>
+          <button class="btn btn-plein large" id="ajouter">Ajouter au panier</button>
+          <a class="btn btn-wa large" id="commande-directe" href="#" target="_blank">Commander directement sur WhatsApp</a>
+          <ul class="avantages">
+            <li>Paiement à la livraison</li>
+            <li>Échange gratuit sous 7 jours</li>
+            <li>Livraison 24 à 72 h selon la wilaya</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bloc"><div class="bloc-titre"><h2>Vous aimerez aussi</h2></div><div class="grille" id="similaires"></div></div>
+    </section>
+
+    <!-- ============ PAGE PANIER / COMMANDE ============ -->
+    <section id="page-panier" class="page">
+      <div class="entete-page"><h1>Votre commande</h1></div>
+      <div class="commande">
+        <div>
+          <div id="lignes"></div>
+          <div class="vide-panier" id="panier-vide">
+            <p>Votre panier est vide.</p>
+            <a href="#boutique" class="btn btn-plein">Aller à la boutique</a>
+          </div>
+        </div>
+        <form class="formulaire" id="formulaire">
+          <h2>Livraison</h2>
+          <label>Nom et prénom<input type="text" id="nom" placeholder="Ex. Yacine Benali"></label>
+          <label>Téléphone<input type="tel" id="tel" placeholder="Ex. 0550 12 34 56"></label>
+          <label>Wilaya<select id="wilaya"></select></label>
+          <label>Commune et adresse<input type="text" id="adresse" placeholder="Ex. Ali Mendjeli, UV 7, bloc 12"></label>
+          <div class="mode">
+            <label class="radio"><input type="radio" name="mode" value="600" checked> À domicile <b>600 DA</b></label>
+            <label class="radio"><input type="radio" name="mode" value="400"> Bureau de livraison <b>400 DA</b></label>
+          </div>
+          <div class="totaux">
+            <p><span>Sous-total</span><span id="sous-total">0 DA</span></p>
+            <p><span>Livraison</span><span id="livraison">600 DA</span></p>
+            <p class="total"><span>Total</span><span id="total">0 DA</span></p>
+          </div>
+          <p class="erreur" id="f-erreur">Remplissez tous les champs et ajoutez au moins un article.</p>
+          <a class="btn btn-wa large" id="envoyer" href="#" target="_blank">Envoyer la commande sur WhatsApp</a>
+          <p class="petit">Paiement en espèces à la livraison. Vous recevez une confirmation sur WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ PAGE CONFIRMATION ============ -->
+    <section id="page-merci" class="page">
+      <div class="merci">
+        <div class="coche">✓</div>
+        <h1>Commande prête !</h1>
+        <p>WhatsApp s’est ouvert avec votre commande. Appuyez sur <b>Envoyer</b> dans WhatsApp pour la valider.</p>
+        <pre id="recap"></pre>
+        <a href="#boutique" class="btn btn-ligne">Continuer mes achats</a>
+      </div>
+    </section>
+
+    <!-- ============ PAGE À PROPOS ============ -->
+    <section id="page-apropos" class="page">
+      <div class="apropos">
+        <p class="sur-titre">Notre histoire</p>
+        <h1>Une petite marque de Constantine, des vêtements pensés pour durer.</h1>
+        <p>NOMAD est née en 2024 d’une idée simple : proposer des basiques bien coupés, dans de bonnes matières, à un prix juste. Chaque pièce est choisie pour aller avec tout le reste de votre armoire.</p>
+        <div class="contact">
+          <div><b>Boutique</b><span>Rue Abane Ramdane, Constantine</span></div>
+          <div><b>WhatsApp</b><span id="num-affiche"></span></div>
+          <div><b>Horaires</b><span>Samedi – jeudi, 9 h – 19 h</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div><a href="#accueil" class="logo">NOMAD<span>.</span></a><p>Vêtements homme · Constantine</p></div>
+    <div><b>Boutique</b><a href="#boutique">Tous les articles</a><a href="#panier">Mon panier</a></div>
+    <div><b>Aide</b><a href="#apropos">Livraison et échanges</a><a href="#apropos">Contact</a></div>
+    <p class="copy">© 2026 NOMAD — Projet de fin de formation</p>
+  </footer>
+
+  <!-- Bouton WhatsApp flottant -->
+  <a class="wa-flottant" id="wa-flottant" href="#" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.2 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
